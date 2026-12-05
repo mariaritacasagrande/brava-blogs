@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brava — Diretório de Blogs</title>
+<meta name="description" content="Diretório de blogs da Brava: um espaço de conexão para trabalhos de mulheres cis e pessoas trans. Cadastre o seu blog ou RSS.">
+<meta property="og:title" content="Brava — Diretório de Blogs">
+<meta property="og:description" content="Conexão // resistência // pluralidade. Encontre e cadastre blogs de mulheres cis e pessoas trans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Bowlby+One&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e2402e'/%3E%3Cpath d='M34 20H78V80H34L22 72L34 64L22 56L34 48L22 40L34 32L22 26Z' fill='none' stroke='%231a1a1a' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --papel:#d9d1c3;
+    --papel-2:#cfc6b6;
+    --creme:#e9e1d6;
+    --preto:#1a1a1a;
+    --vermelho:#e2402e;
+    --verde:#1f8a45;
+    --azul:#2335c2;
+    --lilas:#a87fc2;
+    --amarelo:#efd768;
+    --f-display:'Bowlby One', Impact, sans-serif;
+    --f-mono:'Courier Prime', 'Courier New', monospace;
+    --f-texto:'Archivo', Helvetica, Arial, sans-serif;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--papel);
+    color:var(--preto);
+    font-family:var(--f-texto);
+    font-size:17px;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  /* textura de papel sobre tudo */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:999;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.05 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:.35;mix-blend-mode:multiply;
+  }
+  a{color:inherit}
+  img,svg{display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  :focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+
+  /* ---------- topo ---------- */
+  .topo{padding:22px 0}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .marca{display:flex;align-items:center;gap:14px;text-decoration:none}
+  .marca-icone{width:52px;height:52px;background:var(--vermelho);padding:8px}
+  .marca-texto{font-family:var(--f-display);font-size:30px;line-height:1;letter-spacing:.5px;filter:url(#onda-leve)}
+  .marca-sub{display:block;font-family:var(--f-mono);font-size:13px;letter-spacing:.5px;margin-top:4px;filter:none}
+  .menu{display:flex;gap:6px;flex-wrap:wrap}
+  .menu a{
+    font-family:var(--f-mono);font-size:15px;text-decoration:none;
+    padding:8px 14px;border:2px solid var(--preto);background:transparent;transition:background .15s,color .15s
+  }
+  .menu a:hover{background:var(--preto);color:var(--creme)}
+  .menu a.cta{background:var(--vermelho);border-color:var(--vermelho)}
+  .menu a.cta:hover{background:var(--preto);border-color:var(--preto)}
+
+  /* ---------- hero ---------- */
+  .hero-arte{position:relative;background:var(--preto);aspect-ratio:2/1;max-height:560px;width:100%;overflow:hidden}
+  .hero-arte svg.pinceladas{position:absolute;inset:0;width:100%;height:100%}
+  .hero-arte h1{
+    position:absolute;left:7%;top:50%;transform:translateY(-46%) rotate(-3deg);
+    font-family:var(--f-display);font-weight:400;color:var(--creme);
+    font-size:clamp(64px,15vw,190px);line-height:.9;letter-spacing:2px;
+    filter:url(#onda);
+    text-shadow:0 0 0 transparent;
+  }
+  .hero-info{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:end;padding:56px 0 30px}
+  .selo{width:140px;height:140px;background:var(--vermelho);padding:26px}
+  .hero-texto{text-align:right;max-width:560px;justify-self:end}
+  .tags-linha{font-size:18px;margin-bottom:22px}
+  .hero-texto p{font-size:19px;line-height:1.45}
+  .numeros{display:flex;justify-content:flex-end;gap:28px;margin-top:26px;font-family:var(--f-mono)}
+  .numeros strong{display:block;font-family:var(--f-display);font-size:40px;line-height:1;font-weight:400}
+  .numeros span{font-size:14px}
+
+  /* ---------- faixa corrida ---------- */
+  .faixa{background:var(--preto);color:var(--creme);overflow:hidden;padding:14px 0;margin:30px 0 0;transform:rotate(-1deg) scale(1.02)}
+  .faixa-trilho{display:flex;width:max-content;animation:correr 38s linear infinite}
+  .faixa-item{display:flex;align-items:center;gap:22px;padding-right:22px;font-family:var(--f-mono);font-size:18px;white-space:nowrap}
+  .faixa-item svg{width:26px;height:26px;flex:none}
+  @keyframes correr{to{transform:translateX(-50%)}}
+
+  /* ---------- títulos de seção ---------- */
+  section{padding:90px 0 40px}
+  .cabeca{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+  .titulo{font-family:var(--f-mono);font-weight:700;font-size:clamp(40px,6vw,72px);line-height:.95;letter-spacing:-1px;text-transform:lowercase}
+  .titulo em{font-style:normal;display:inline-block;background:var(--vermelho);padding:0 12px;margin-left:-4px}
+  .cabeca p{font-family:var(--f-mono);max-width:380px;text-align:right;font-size:16px}
+
+  /* ---------- ferramentas ---------- */
+  .ferramentas{display:grid;grid-template-columns:1fr auto auto;gap:12px;margin-bottom:18px}
+  .busca{position:relative}
+  .busca input{
+    width:100%;font:inherit;font-family:var(--f-mono);font-size:17px;
+    padding:14px 16px 14px 48px;background:var(--creme);border:2px solid var(--preto);border-radius:0;color:var(--preto)
+  }
+  .busca svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:22px;height:22px}
+  select,.botao{
+    font:inherit;font-family:var(--f-mono);font-size:16px;border:2px solid var(--preto);border-radius:0;
+    background:var(--creme);color:var(--preto);padding:13px 16px;cursor:pointer
+  }
+  .botao{background:var(--preto);color:var(--creme);display:inline-flex;align-items:center;gap:10px;text-decoration:none;transition:transform .12s, box-shadow .12s}
+  .botao:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--vermelho)}
+  .botao.vermelho{background:var(--vermelho);color:var(--preto)}
+  .botao.vermelho:hover{box-shadow:4px 4px 0 var(--preto)}
+  .botao svg{width:20px;height:20px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+  .chip{
+    font-family:var(--f-mono);font-size:15px;padding:7px 13px;border:2px solid var(--preto);background:transparent;cursor:pointer;color:var(--preto)
+  }
+  .chip[aria-pressed="true"]{background:var(--preto);color:var(--creme)}
+  .chip:hover:not([aria-pressed="true"]){background:var(--creme)}
+  .chip small{opacity:.65;margin-left:4px}
+
+  /* ---------- cards ---------- */
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px}
+  .card{display:flex;flex-direction:column;background:var(--creme);transition:transform .18s, box-shadow .18s;position:relative}
+  .card:hover{transform:translate(-4px,-4px) rotate(-.6deg);box-shadow:8px 8px 0 var(--preto)}
+  .card.destaque{animation:pulso 1.4s ease 2}
+  @keyframes pulso{50%{transform:translate(-6px,-6px) rotate(-1.2deg);box-shadow:10px 10px 0 var(--vermelho)}}
+  .card-topo{height:150px;display:flex;align-items:flex-end;justify-content:space-between;padding:16px;position:relative;overflow:hidden}
+  .card-icone{position:absolute;right:-8px;top:-8px;width:150px;height:150px}
+  .card-cat{position:relative;font-family:var(--f-mono);font-size:13px;background:var(--creme);padding:3px 8px}
+  .card-corpo{padding:20px 20px 18px;display:flex;flex-direction:column;flex:1}
+  .card h3{font-family:var(--f-mono);font-weight:700;font-size:25px;line-height:1.05;margin-bottom:6px;text-transform:lowercase}
+  .card-autora{font-family:var(--f-mono);font-size:14px;margin-bottom:12px}
+  .card-desc{font-size:15.5px;line-height:1.45;flex:1;margin-bottom:18px}
+  .card-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:2px solid var(--preto);padding-top:14px}
+  .card-links a{font-family:var(--f-mono);font-size:15px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--preto)}
+  .card-links a:hover{background:var(--preto);color:var(--creme)}
+  .card-links a.rss{margin-left:auto;font-weight:400;font-size:13px;border:2px solid var(--preto);padding:2px 8px}
+  .card-links .sem-rss{margin-left:auto;font-family:var(--f-mono);font-size:13px;opacity:.6}
+  .selo-exemplo{position:absolute;top:12px;left:12px;font-family:var(--f-mono);font-size:12px;background:var(--preto);color:var(--creme);padding:2px 7px;z-index:2}
+  .c-vermelho .card-topo{background:var(--vermelho)}
+  .c-verde .card-topo{background:var(--verde)}
+  .c-lilas .card-topo{background:var(--lilas)}
+  .c-azul .card-topo{background:var(--azul)}
+  .c-azul .card-icone{color:var(--creme)}
+  .c-amarelo .card-topo{background:var(--amarelo)}
+  .c-preto .card-topo{background:var(--preto)}
+  .c-preto .card-icone{color:var(--vermelho)}
+  .card-icone{color:var(--preto)}
+  .vazio{grid-column:1/-1;padding:60px 20px;text-align:center;font-family:var(--f-mono);font-size:18px;border:2px dashed var(--preto)}
+  .aviso-local{font-family:var(--f-mono);font-size:14px;background:var(--amarelo);padding:10px 14px;margin-bottom:20px;display:none}
+
+  /* ---------- cadastro ---------- */
+  .cadastro-grade{display:grid;grid-template-columns:1fr 1.15fr;gap:0;background:var(--preto)}
+  .colagem{position:relative;min-height:560px;padding:34px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:14px}
+  .colagem-titulo{grid-column:1/-1;font-family:var(--f-display);color:var(--creme);font-size:clamp(44px,5.4vw,74px);line-height:.95;filter:url(#onda-leve)}
+  .bloco{position:relative;overflow:hidden}
+  .bloco svg{width:100%;height:100%}
+  .b-verde{background:var(--verde);grid-row:2/4;padding:18px}
+  .b-lilas{background:var(--lilas)}
+  .b-vermelho{background:var(--vermelho);padding:14%}
+  .formulario{background:var(--papel);padding:42px 40px;position:relative}
+  .formulario h3{font-family:var(--f-mono);font-size:34px;line-height:1;margin-bottom:8px;text-transform:lowercase}
+  .formulario .intro{font-size:16px;margin-bottom:26px;max-width:520px}
+  .campo{margin-bottom:18px}
+  .campo label{display:block;font-family:var(--f-mono);font-weight:700;font-size:15px;margin-bottom:6px}
+  .campo label small{font-weight:400;opacity:.7}
+  .campo input,.campo textarea,.campo select{
+    width:100%;font:inherit;font-size:16px;padding:12px 14px;background:var(--creme);border:2px solid var(--preto);border-radius:0;color:var(--preto)
+  }
+  .campo textarea{min-height:96px;resize:vertical}
+  .campo .ajuda{font-family:var(--f-mono);font-size:13px;margin-top:5px;opacity:.75}
+  .campo.erro input,.campo.erro select,.campo.erro textarea{border-color:var(--vermelho);background:#f3d3cc}
+  .campo .msg-erro{display:none;font-family:var(--f-mono);font-size:13px;color:#a52012;margin-top:5px;font-weight:700}
+  .campo.erro .msg-erro{display:block}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .check{display:flex;gap:12px;align-items:flex-start;font-size:15px;margin:6px 0 24px}
+  .check input{width:22px;height:22px;accent-color:var(--vermelho);flex:none;margin-top:1px}
+  .contador{text-align:right}
+  .acoes{display:flex;gap:12px;flex-wrap:wrap}
+  .resultado{display:none;margin-top:24px;border:2px solid var(--preto);background:var(--creme);padding:20px}
+  .resultado.ativo{display:block}
+  .resultado h4{font-family:var(--f-mono);font-size:20px;margin-bottom:8px}
+  .resultado p{font-size:15px;margin-bottom:14px}
+  .resultado pre{font-family:var(--f-mono);font-size:13px;background:var(--preto);color:var(--creme);padding:14px;overflow:auto;max-height:220px;margin-bottom:14px;white-space:pre-wrap;word-break:break-all}
+
+  /* ---------- como funciona ---------- */
+  .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .passo{background:var(--creme);padding:26px;position:relative}
+  .passo-num{font-family:var(--f-display);font-size:64px;line-height:1;margin-bottom:12px;filter:url(#onda-leve)}
+  .passo:nth-child(1) .passo-num{color:var(--vermelho)}
+  .passo:nth-child(2) .passo-num{color:var(--verde)}
+  .passo:nth-child(3) .passo-num{color:var(--azul)}
+  .passo h3{font-family:var(--f-mono);font-size:22px;margin-bottom:8px}
+  .passo p{font-size:15.5px}
+
+  /* ---------- rodapé ---------- */
+  .rodape{margin-top:90px;background:var(--preto);color:var(--creme);padding:60px 0 40px}
+  .rodape .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+  .rodape-marca{font-family:var(--f-display);font-size:clamp(70px,12vw,150px);line-height:.85;filter:url(#onda)}
+  .rodape-texto{text-align:right;font-family:var(--f-mono);font-size:15px}
+  .rodape-texto p+p{margin-top:10px}
+  .rodape-texto a{color:var(--amarelo)}
+  .rodape-faixa{display:flex;height:16px;margin-top:40px}
+  .rodape-faixa span{flex:1}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);z-index:1000;
+    background:var(--preto);color:var(--creme);font-family:var(--f-mono);font-size:15px;padding:12px 18px;
+    box-shadow:5px 5px 0 var(--vermelho);transition:transform .25s,visibility .25s;visibility:hidden
+  }
+  .toast.ativo{transform:translate(-50%,0);visibility:visible}
+
+  @media (max-width:900px){
+    .cadastro-grade{grid-template-columns:1fr}
+    .colagem{min-height:420px}
+    .passos{grid-template-columns:1fr}
+    .rodape .wrap{grid-template-columns:1fr}
+    .rodape-texto{text-align:left}
+  }
+  @media (max-width:680px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .hero-arte{aspect-ratio:4/3}
+    .hero-info{grid-template-columns:1fr;gap:26px;padding-top:36px}
+    .selo{width:96px;height:96px;padding:18px}
+    .hero-texto{text-align:left;justify-self:start}
+    .numeros{justify-content:flex-start}
+    .ferramentas{grid-template-columns:1fr 1fr}
+    .busca{grid-column:1/-1}
+    .cabeca p{text-align:left}
+    .duas{grid-template-columns:1fr}
+    .formulario{padding:30px 20px}
+    .colagem{padding:20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- Filtros e ícones reutilizáveis -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="onda" x="-10%" y="-20%" width="120%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="4" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="onda-leve" x="-10%" y="-20%" width="120%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves="2" seed="9" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="traco" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="2" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- estrela/explosão -->
+    <symbol id="i-estrela" viewBox="0 0 100 100">
+      <polygon filter="url(#traco)" fill="currentColor" points="50,6 57,32 76,10 68,38 95,28 74,50 96,62 68,62 80,90 56,70 48,96 42,68 18,88 30,60 4,58 28,46 8,24 36,34 30,8 46,30"/>
+    </symbol>
+    <!-- quadrado com lado em zigue-zague -->
+    <symbol id="i-zigue" viewBox="0 0 100 100">
+      <path filter="url(#traco)" d="M32 16 H82 V84 H32 L16 77 L32 69 L16 61 L32 53 L16 45 L32 37 L16 29 L32 22 Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+    </symbol>
+    <!-- rabiscos -->
+    <symbol id="i-rabisco" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" filter="url(#traco)">
+        <path d="M6 18 C20 4 30 32 44 16 S70 4 76 22 S92 30 96 14"/>
+        <path d="M4 48 C16 30 26 60 40 44 C52 30 58 62 72 46 S90 36 98 52"/>
+        <path d="M10 82 C22 64 36 96 50 78 S74 62 80 82 S94 90 96 76"/>
+        <path d="M22 30 C26 36 22 40 28 44"/>
+        <path d="M60 60 C66 64 62 70 68 72"/>
+      </g>
+    </symbol>
+    <!-- três anéis -->
+    <symbol id="i-aneis" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="3.5" filter="url(#traco)">
+        <ellipse cx="30" cy="50" rx="20" ry="22"/>
+        <ellipse cx="50" cy="50" rx="20" ry="22"/>
+        <ellipse cx="70" cy="50" rx="20" ry="22"/>
+      </g>
+    </symbol>
+    <!-- chama -->
+    <symbol id="i-chama" viewBox="0 0 100 100">
+      <path filter="url(#traco)" fill="currentColor" d="M50 6 C56 24 74 30 72 50 C80 44 80 36 78 30 C92 46 94 70 78 84 C68 94 52 96 40 92 C22 86 10 70 16 50 C20 60 26 62 30 62 C22 44 34 26 50 6 Z M48 46 C40 58 36 70 44 80 C52 86 62 80 62 70 C62 62 54 58 48 46 Z"/>
+    </symbol>
+    <!-- mancha -->
+    <symbol id="i-mancha" viewBox="0 0 100 100">
+      <path filter="url(#traco)" fill="currentColor" d="M22 30 C30 10 62 6 78 20 C94 34 96 60 82 76 C68 92 36 96 20 82 C6 70 12 48 22 30 Z"/>
+    </symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24">
+      <circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <path d="M15 15 L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-dado" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <circle cx="8" cy="8" r="1.7" fill="currentColor"/><circle cx="16" cy="16" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-rss" viewBox="0 0 24 24">
+      <circle cx="5" cy="19" r="2.3" fill="currentColor"/>
+      <path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#" aria-label="Brava — início">
+      <svg class="marca-icone" aria-hidden="true"><use href="#i-zigue"/></svg>
+      <span class="marca-texto">BRAVA<span class="marca-sub">diretório de blogs</span></span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#diretorio">blogs</a>
+      <a href="#como-funciona">como funciona</a>
+      <a href="#" id="baixar-opml-topo">opml</a>
+      <a href="#cadastro" class="cta">cadastrar blog</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero-arte">
+      <svg class="pinceladas" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <filter id="pincel" x="-15%" y="-15%" width="130%" height="130%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="3" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feTurbulence type="fractalNoise" baseFrequency="0.008 0.09" numOctaves="3" seed="11" result="s"/>
+            <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.05" result="sa"/>
+            <feComposite in="d" in2="sa" operator="in"/>
+          </filter>
+        </defs>
+        <rect width="1200" height="600" fill="#1a1a1a"/>
+        <g filter="url(#pincel)" fill="none" stroke-linecap="round">
+          <path d="M-40 70 C120 40 200 -10 300 -40" stroke="#e2402e" stroke-width="120"/>
+          <path d="M-60 560 C220 430 520 330 1260 120" stroke="#efd768" stroke-width="80"/>
+          <path d="M-30 520 C240 380 420 260 620 -30" stroke="#1f8a45" stroke-width="70"/>
+          <path d="M80 470 C320 330 520 120 760 -40" stroke="#2335c2" stroke-width="64"/>
+          <path d="M520 600 C700 470 900 330 1260 300" stroke="#a87fc2" stroke-width="110"/>
+          <path d="M640 260 C800 150 980 80 1260 20" stroke="#2335c2" stroke-width="90"/>
+          <path d="M760 220 C900 170 1060 130 1260 140" stroke="#e2402e" stroke-width="120"/>
+          <path d="M-40 620 C200 520 340 520 520 470" stroke="#e2402e" stroke-width="120"/>
+          <path d="M380 520 C560 430 760 320 1000 260" stroke="#1f8a45" stroke-width="34"/>
+          <path d="M700 640 C820 520 1000 420 1260 400" stroke="#2335c2" stroke-width="80"/>
+          <path d="M200 610 C400 560 620 540 780 600" stroke="#efd768" stroke-width="44"/>
+        </g>
+        <g filter="url(#pincel)" fill="#1a1a1a">
+          <ellipse cx="920" cy="390" rx="110" ry="80"/>
+          <ellipse cx="560" cy="520" rx="80" ry="38"/>
+        </g>
+      </svg>
+      <h1>BRAVA</h1>
+    </div>
+
+    <div class="hero-info">
+      <svg class="selo" aria-hidden="true"><use href="#i-zigue"/></svg>
+      <div class="hero-texto">
+        <p class="tags-linha">Conexão // resistência // pluralidade</p>
+        <p>O diretório de blogs da Brava reúne escritas, pesquisas e criações de mulheres cis e pessoas trans. Um lugar para descobrir vozes, seguir feeds e fazer o seu blog circular.</p>
+        <div class="numeros" aria-live="polite">
+          <div><strong id="n-blogs">0</strong><span>blogs</span></div>
+          <div><strong id="n-rss">0</strong><span>com rss</span></div>
+          <div><strong id="n-cats">0</strong><span>temas</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="faixa" aria-hidden="true">
+    <div class="faixa-trilho" id="faixa"></div>
+  </div>
+
+  <!-- diretório -->
+  <section id="diretorio">
+    <div class="wrap">
+      <div class="cabeca">
+        <h2 class="titulo">blogs <em>bravos</em></h2>
+        <p>Indique uma mina, uma mana, uma amiga que escreve. Aqui toda voz tem endereço.</p>
+      </div>
+
+      <p class="aviso-local" id="aviso-local">Mostrando dados de exemplo: o arquivo blogs.json não pôde ser carregado (abra o site pelo GitHub Pages ou por um servidor local).</p>
+
+      <div class="ferramentas">
+        <label class="busca">
+          <span class="sr">Buscar blogs</span>
+          <svg aria-hidden="true"><use href="#i-lupa"/></svg>
+          <input type="search" id="busca" placeholder="buscar por nome, autora ou assunto" autocomplete="off">
+        </label>
+        <label>
+          <span class="sr">Ordenar</span>
+          <select id="ordem">
+            <option value="recentes">mais recentes</option>
+            <option value="az">a → z</option>
+            <option value="za">z → a</option>
+          </select>
+        </label>
+        <button class="botao" id="sortear" type="button">
+          <svg aria-hidden="true"><use href="#i-dado"/></svg> sortear blog
+        </button>
+      </div>
+
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por tema"></div>
+
+      <div class="grade" id="grade" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- cadastro -->
+  <section id="cadastro">
+    <div class="wrap">
+      <div class="cadastro-grade">
+        <div class="colagem" aria-hidden="true">
+          <div class="colagem-titulo">bota o seu blog na roda</div>
+          <div class="bloco b-verde"><svg><use href="#i-zigue"/></svg></div>
+          <div class="bloco b-lilas"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><use href="#i-rabisco"/></svg></div>
+          <div class="bloco b-vermelho"><svg><use href="#i-estrela"/></svg></div>
+        </div>
+
+        <form class="formulario" id="form" novalidate>
+          <h3>conexão brava</h3>
+          <p class="intro">Preencha os dados e envie. O cadastro vira uma solicitação no GitHub e, depois de revisado pela equipe Brava, o seu blog entra automaticamente na lista.</p>
+
+          <div class="campo" data-campo="nome">
+            <label for="f-nome">Nome do blog</label>
+            <input id="f-nome" name="nome" maxlength="80" required>
+            <p class="msg-erro">Conta pra gente o nome do blog.</p>
+          </div>
+
+          <div class="campo" data-campo="autora">
+            <label for="f-autora">Seu nome <small>(como quer ser creditada)</small></label>
+            <input id="f-autora" name="autora" maxlength="80" required>
+            <p class="msg-erro">Diga como quer aparecer na lista.</p>
+          </div>
+
+          <div class="duas">
+            <div class="campo" data-campo="url">
+              <label for="f-url">Endereço do blog</label>
+              <input id="f-url" name="url" type="url" inputmode="url" placeholder="https://" required>
+              <p class="msg-erro">Coloque um endereço válido.</p>
+            </div>
+            <div class="campo" data-campo="rss">
+              <label for="f-rss">Feed RSS <small>(opcional)</small></label>
+              <input id="f-rss" name="rss" type="url" inputmode="url" placeholder="https://.../feed">
+              <p class="msg-erro">Esse endereço de feed não parece válido.</p>
+            </div>
+          </div>
+          <p class="campo ajuda" style="margin-top:-10px">Não sabe o RSS? Muitos blogs usam <b>/feed</b> (WordPress), <b>/rss</b> ou <b>/feed.xml</b>. Pode deixar em branco.</p>
+
+          <div class="campo" data-campo="categoria">
+            <label for="f-categoria">Tema principal</label>
+            <select id="f-categoria" name="categoria" required>
+              <option value="">escolha um tema</option>
+            </select>
+            <p class="msg-erro">Escolha um tema.</p>
+          </div>
+
+          <div class="campo" data-campo="descricao">
+            <label for="f-descricao">Sobre o que você escreve?</label>
+            <textarea id="f-descricao" name="descricao" maxlength="220" required></textarea>
+            <p class="ajuda contador"><span id="contador">0</span>/220</p>
+            <p class="msg-erro">Escreva uma descrição curta.</p>
+          </div>
+
+          <label class="check" data-campo="acordo">
+            <input type="checkbox" id="f-acordo" required>
+            <span>O blog é feito por mulher cis ou pessoa trans e concordo que essas informações fiquem públicas no diretório.</span>
+          </label>
+
+          <div class="acoes">
+            <button class="botao vermelho" type="submit">enviar cadastro ↗</button>
+            <button class="botao" type="reset">limpar</button>
+          </div>
+
+          <div class="resultado" id="resultado" role="status">
+            <h4>quase lá!</h4>
+            <p id="resultado-texto">Uma nova aba do GitHub foi aberta com o cadastro preenchido. É só conferir e clicar em <b>Submit new issue</b>. Se a aba não abriu, use o botão abaixo.</p>
+            <pre id="resultado-json"></pre>
+            <div class="acoes">
+              <a class="botao vermelho" id="link-issue" href="#" target="_blank" rel="noopener">abrir no GitHub ↗</a>
+              <button class="botao" type="button" id="copiar-json">copiar dados</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- como funciona -->
+  <section id="como-funciona">
+    <div class="wrap">
+      <div class="cabeca">
+        <h2 class="titulo">como <em>funciona</em></h2>
+        <p>Um diretório aberto, feito a muitas mãos e sem algoritmo decidindo quem aparece.</p>
+      </div>
+      <div class="passos">
+        <article class="passo">
+          <div class="passo-num">01</div>
+          <h3>cadastre</h3>
+          <p>Envie o endereço do seu blog e, se tiver, o feed RSS. O formulário abre uma solicitação pública no GitHub.</p>
+        </article>
+        <article class="passo">
+          <div class="passo-num">02</div>
+          <h3>a gente confere</h3>
+          <p>A equipe Brava revisa o pedido para manter este espaço seguro e acolhedor. Aprovado, o blog entra na lista sozinho.</p>
+        </article>
+        <article class="passo">
+          <div class="passo-num">03</div>
+          <h3>circule</h3>
+          <p>Baixe o arquivo OPML com todos os feeds e assine tudo de uma vez no seu leitor de RSS favorito.</p>
+          <p style="margin-top:16px"><a class="botao" href="#" id="baixar-opml"><svg aria-hidden="true"><use href="#i-rss"/></svg> baixar opml</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape-marca" aria-hidden="true">BRAVA</div>
+    <div class="rodape-texto">
+      <p>Conexão // resistência // pluralidade</p>
+      <p>Um espaço para ampliar vozes, um lugar seguro e acolhedor.</p>
+      <p><a href="#cadastro">cadastrar um blog</a> · <a href="#" id="link-repo" target="_blank" rel="noopener">código no GitHub</a></p>
+    </div>
+  </div>
+  <div class="rodape-faixa" aria-hidden="true">
+    <span style="background:var(--vermelho)"></span><span style="background:var(--amarelo)"></span><span style="background:var(--verde)"></span><span style="background:var(--azul)"></span><span style="background:var(--lilas)"></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÃO — troque pelo seu usuário/organização e repositório
+   ========================================================= */
+const CONFIG = {
+  repo: 'SEU-USUARIO/brava-blogs',
+  template: 'cadastro-blog.yml',
+  arquivoDados: 'blogs.json'
+};
+
+const CATEGORIAS = [
+  'Arte & Ilustração','Literatura & Escrita','Tecnologia','Direito','Ciência',
+  'Política & Sociedade','Cotidiano','Música','Educação','Saúde & Bem-estar','Outros'
+];
+
+/* Usado só quando o blogs.json não pode ser lido (ex.: arquivo aberto direto do computador) */
+const DADOS_RESERVA = [
+  {id:'caderno-de-retalhos',nome:'Caderno de Retalhos',autora:'Ana',url:'https://example.com/caderno-de-retalhos',rss:'https://example.com/caderno-de-retalhos/feed.xml',categoria:'Literatura & Escrita',descricao:'Crônicas curtas, poemas de ônibus e anotações sobre escrever no meio da rotina.',adicionado:'2026-11-28',exemplo:true},
+  {id:'tinta-e-barulho',nome:'Tinta e Barulho',autora:'Lua',url:'https://example.com/tinta-e-barulho',rss:'https://example.com/tinta-e-barulho/rss',categoria:'Arte & Ilustração',descricao:'Processo criativo, ilustração autoral e bastidores de zines feitas à mão.',adicionado:'2026-11-20',exemplo:true},
+  {id:'codigo-aberto-e-afeto',nome:'Código Aberto & Afeto',autora:'Rafa',url:'https://example.com/codigo-e-afeto',rss:'https://example.com/codigo-e-afeto/index.xml',categoria:'Tecnologia',descricao:'Programação, software livre e como fazer a tecnologia caber na vida de quem foi deixada de fora dela.',adicionado:'2026-11-15',exemplo:true},
+  {id:'direito-de-falar',nome:'Direito de Falar',autora:'Joana',url:'https://example.com/direito-de-falar',rss:'',categoria:'Direito',descricao:'Explicações acessíveis sobre direitos das mulheres e da população trans, sem juridiquês.',adicionado:'2026-11-02',exemplo:true},
+  {id:'laboratorio-de-dentro',nome:'Laboratório de Dentro',autora:'Bia',url:'https://example.com/laboratorio-de-dentro',rss:'https://example.com/laboratorio-de-dentro/feed',categoria:'Ciência',descricao:'Divulgação científica escrita por uma bióloga que adora uma boa pergunta.',adicionado:'2026-10-21',exemplo:true},
+  {id:'frequencia-brava',nome:'Frequência Brava',autora:'Nina',url:'https://example.com/frequencia-brava',rss:'https://example.com/frequencia-brava/feed.xml',categoria:'Música',descricao:'Resenhas e entrevistas com artistas independentes, mulheres e pessoas trans da cena brasileira.',adicionado:'2026-10-10',exemplo:true}
+];
+
+const CORES = ['vermelho','verde','lilas','azul','amarelo','preto'];
+const ICONES = ['i-estrela','i-zigue','i-rabisco','i-aneis','i-chama','i-mancha'];
+
+const estado = { blogs: [], busca: '', categoria: 'todos', ordem: 'recentes' };
+const $ = (s, el = document) => el.querySelector(s);
+
+function esc(t){
+  return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function urlSegura(u){
+  try{ const x = new URL(u); return (x.protocol === 'http:' || x.protocol === 'https:') ? x.href : ''; }
+  catch{ return ''; }
+}
+function semAcento(t){ return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+function hash(t){ let h = 0; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+function slug(t){ return semAcento(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60); }
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('ativo');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('ativo'), 2800);
+}
+
+/* ---------- dados ---------- */
+async function carregar(){
+  try{
+    const r = await fetch(CONFIG.arquivoDados, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    const dados = await r.json();
+    if (!Array.isArray(dados)) throw new Error('formato');
+    estado.blogs = dados;
+  }catch(e){
+    estado.blogs = DADOS_RESERVA;
+    $('#aviso-local').style.display = 'block';
+  }
+  estado.blogs = estado.blogs.filter(b => b && b.nome && urlSegura(b.url));
+  atualizarNumeros();
+  montarChips();
+  montarFaixa();
+  render();
+}
+
+function atualizarNumeros(){
+  const b = estado.blogs;
+  $('#n-blogs').textContent = b.length;
+  $('#n-rss').textContent = b.filter(x => urlSegura(x.rss)).length;
+  $('#n-cats').textContent = new Set(b.map(x => x.categoria).filter(Boolean)).size;
+}
+
+function montarChips(){
+  const cont = {};
+  estado.blogs.forEach(b => { const c = b.categoria || 'Outros'; cont[c] = (cont[c] || 0) + 1; });
+  const cats = Object.keys(cont).sort((a,b) => a.localeCompare(b,'pt-BR'));
+  const el = $('#chips');
+  el.innerHTML = `<button class="chip" type="button" data-cat="todos" aria-pressed="true">todos<small>${estado.blogs.length}</small></button>` +
+    cats.map(c => `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="false">${esc(c.toLowerCase())}<small>${cont[c]}</small></button>`).join('');
+  el.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    estado.categoria = b.dataset.cat;
+    el.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    render();
+  });
+}
+
+function montarFaixa(){
+  const nomes = estado.blogs.slice(0, 8).map(b => b.nome);
+  const frases = ['se liga nos blogs incríveis dessa semana', ...nomes, 'indique uma mina que escreve', 'conexão brava'];
+  const icones = ['i-estrela','i-aneis','i-chama'];
+  const cores = ['var(--vermelho)','var(--amarelo)','var(--lilas)','var(--verde)'];
+  const bloco = frases.map((f,i) =>
+    `<span class="faixa-item"><svg style="color:${cores[i % cores.length]}"><use href="#${icones[i % icones.length]}"/></svg>${esc(f)}</span>`
+  ).join('');
+  $('#faixa').innerHTML = bloco + bloco;
+}
+
+function filtrados(){
+  const q = semAcento(estado.busca.trim());
+  let lista = estado.blogs.filter(b => {
+    if (estado.categoria !== 'todos' && (b.categoria || 'Outros') !== estado.categoria) return false;
+    if (!q) return true;
+    return semAcento(`${b.nome} ${b.autora} ${b.descricao} ${b.categoria}`).includes(q);
+  });
+  const nome = (a,b) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' });
+  if (estado.ordem === 'az') lista.sort(nome);
+  else if (estado.ordem === 'za') lista.sort((a,b) => nome(b,a));
+  else lista.sort((a,b) => String(b.adicionado || '').localeCompare(String(a.adicionado || '')));
+  return lista;
+}
+
+function cartao(b){
+  const h = hash(b.id || b.nome);
+  const cor = CORES[h % CORES.length];
+  const icone = ICONES[(h >>> 3) % ICONES.length];
+  const url = urlSegura(b.url);
+  const rss = urlSegura(b.rss);
+  const dominio = (() => { try { return new URL(url).hostname.replace(/^www\./,''); } catch { return ''; } })();
+  return `
+  <article class="card c-${cor}" id="blog-${esc(b.id || slug(b.nome))}">
+    ${b.exemplo ? '<span class="selo-exemplo">exemplo</span>' : ''}
+    <div class="card-topo">
+      <svg class="card-icone" aria-hidden="true"><use href="#${icone}"/></svg>
+      <span class="card-cat">${esc((b.categoria || 'Outros').toLowerCase())}</span>
+    </div>
+    <div class="card-corpo">
+      <h3>${esc(b.nome)}</h3>
+      <p class="card-autora">por ${esc(b.autora || 'autora anônima')}</p>
+      <p class="card-desc">${esc(b.descricao || '')}</p>
+      <div class="card-links">
+        <a href="${esc(url)}" target="_blank" rel="noopener" title="${esc(dominio)}">visitar blog ↗</a>
+        ${rss ? `<a class="rss" href="${esc(rss)}" target="_blank" rel="noopener" aria-label="Feed RSS de ${esc(b.nome)}">rss</a>` : '<span class="sem-rss">sem rss</span>'}
+      </div>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const lista = filtrados();
+  $('#grade').innerHTML = lista.length
+    ? lista.map(cartao).join('')
+    : `<div class="vazio">nenhum blog encontrado por aqui… <a href="#cadastro">que tal cadastrar o seu?</a></div>`;
+}
+
+/* ---------- OPML ---------- */
+function baixarOPML(e){
+  e.preventDefault();
+  const comRss = estado.blogs.filter(b => urlSegura(b.rss));
+  if (!comRss.length){ toast('ainda não há feeds RSS cadastrados'); return; }
+  const xml = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+  const linhas = comRss.map(b =>
+    `      <outline type="rss" text="${xml(b.nome)}" title="${xml(b.nome)}" xmlUrl="${xml(urlSegura(b.rss))}" htmlUrl="${xml(urlSegura(b.url))}" category="${xml(b.categoria || '')}"/>`
+  ).join('\n');
+  const opml = `<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Brava — Diretório de Blogs</title>
+    <dateCreated>${new Date().toUTCString()}</dateCreated>
+  </head>
+  <body>
+    <outline text="Brava" title="Brava">
+${linhas}
+    </outline>
+  </body>
+</opml>`;
+  const blob = new Blob([opml], { type: 'text/x-opml;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'brava-blogs.opml';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast(`opml com ${comRss.length} feeds baixado`);
+}
+
+/* ---------- sortear ---------- */
+function sortear(){
+  const lista = filtrados();
+  if (!lista.length){ toast('nenhum blog para sortear'); return; }
+  const b = lista[Math.floor(Math.random() * lista.length)];
+  const el = document.getElementById('blog-' + (b.id || slug(b.nome)));
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.classList.remove('destaque'); void el.offsetWidth; el.classList.add('destaque');
+  toast(`sorteado: ${b.nome}`);
+}
+
+/* ---------- formulário ---------- */
+function normalizarUrl(v){
+  v = v.trim();
+  if (!v) return '';
+  if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+  return urlSegura(v);
+}
+
+function validar(form){
+  let ok = true;
+  const marcar = (nome, erro) => {
+    const c = form.querySelector(`[data-campo="${nome}"]`);
+    if (c) c.classList.toggle('erro', erro);
+    if (erro) ok = false;
+  };
+  const d = {
+    nome: form.nome.value.trim(),
+    autora: form.autora.value.trim(),
+    url: normalizarUrl(form.url.value),
+    rss: normalizarUrl(form.rss.value),
+    categoria: form.categoria.value,
+    descricao: form.descricao.value.trim().replace(/\s+/g,' ')
+  };
+  marcar('nome', !d.nome);
+  marcar('autora', !d.autora);
+  marcar('url', !d.url);
+  marcar('rss', !!form.rss.value.trim() && !d.rss);
+  marcar('categoria', !d.categoria);
+  marcar('descricao', d.descricao.length < 10);
+  const acordo = $('#f-acordo').checked;
+  form.querySelector('.check').style.color = acordo ? '' : '#a52012';
+  if (!acordo) ok = false;
+  return ok ? d : null;
+}
+
+function linkIssue(d){
+  const p = new URLSearchParams({
+    template: CONFIG.template,
+    title: `[Cadastro] ${d.nome}`,
+    labels: 'cadastro',
+    nome: d.nome,
+    autora: d.autora,
+    url: d.url,
+    rss: d.rss,
+    categoria: d.categoria,
+    descricao: d.descricao
+  });
+  return `https://github.com/${CONFIG.repo}/issues/new?${p.toString()}`;
+}
+
+function iniciarFormulario(){
+  const form = $('#form');
+  const sel = $('#f-categoria');
+  CATEGORIAS.forEach(c => sel.insertAdjacentHTML('beforeend', `<option value="${esc(c)}">${esc(c)}</option>`));
+
+  $('#f-descricao').addEventListener('input', e => { $('#contador').textContent = e.target.value.length; });
+  form.addEventListener('input', e => {
+    const c = e.target.closest('[data-campo]');
+    if (c) c.classList.remove('erro');
+    if (e.target.id === 'f-acordo') form.querySelector('.check').style.color = '';
+  });
+  form.addEventListener('reset', () => {
+    form.querySelectorAll('.erro').forEach(x => x.classList.remove('erro'));
+    $('#resultado').classList.remove('ativo');
+    $('#contador').textContent = '0';
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = validar(form);
+    if (!d){
+      const primeiro = form.querySelector('.erro input, .erro select, .erro textarea') || $('#f-acordo');
+      primeiro.focus();
+      toast('confere os campos destacados');
+      return;
+    }
+    const duplicado = estado.blogs.find(b => urlSegura(b.url).replace(/\/$/,'') === d.url.replace(/\/$/,''));
+    if (duplicado){
+      toast(`esse blog já está na lista como “${duplicado.nome}”`);
+      return;
+    }
+    const registro = { id: slug(d.nome), ...d, adicionado: new Date().toISOString().slice(0,10) };
+    $('#resultado-json').textContent = JSON.stringify(registro, null, 2);
+    const link = linkIssue(d);
+    $('#link-issue').href = link;
+    const configurado = !CONFIG.repo.startsWith('SEU-USUARIO');
+    if (configurado){
+      window.open(link, '_blank', 'noopener');
+      $('#resultado-texto').innerHTML = 'Uma nova aba do GitHub foi aberta com o cadastro preenchido. É só conferir e clicar em <b>Create</b>. Se a aba não abriu, use o botão abaixo.';
+    }else{
+      $('#resultado-texto').innerHTML = 'O repositório do diretório ainda não foi configurado. Copie os dados abaixo e envie para a equipe Brava.';
+    }
+    $('#resultado').classList.add('ativo');
+    $('#resultado').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  $('#copiar-json').addEventListener('click', async () => {
+    try{ await navigator.clipboard.writeText($('#resultado-json').textContent); toast('dados copiados'); }
+    catch{ toast('não deu para copiar, selecione o texto manualmente'); }
+  });
+}
+
+/* ---------- início ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  $('#busca').addEventListener('input', e => { estado.busca = e.target.value; render(); });
+  $('#ordem').addEventListener('change', e => { estado.ordem = e.target.value; render(); });
+  $('#sortear').addEventListener('click', sortear);
+  $('#baixar-opml').addEventListener('click', baixarOPML);
+  $('#baixar-opml-topo').addEventListener('click', baixarOPML);
+  $('#link-repo').href = `https://github.com/${CONFIG.repo}`;
+  iniciarFormulario();
+  carregar();
+});
+</script>
+</body>
+</html>

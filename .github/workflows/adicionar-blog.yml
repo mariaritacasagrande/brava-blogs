@@ -1,0 +1,128 @@
+name: Adicionar blog aprovado
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: blogs-json
+  cancel-in-progress: false
+
+jobs:
+  adicionar:
+    if: github.event.label.name == 'aprovado' && contains(github.event.issue.labels.*.name, 'cadastro')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Inserir blog no blogs.json
+        id: inserir
+        uses: actions/github-script@v7
+        with:
+          result-encoding: string
+          script: |
+            const fs = require('fs');
+            const issue = context.payload.issue;
+            const corpo = issue.body || '';
+
+            // O formulário do GitHub gera seções "### Rótulo" seguidas do valor
+            const rotulos = {
+              'Nome do blog': 'nome',
+              'Seu nome': 'autora',
+              'Endereço do blog': 'url',
+              'Feed RSS': 'rss',
+              'Tema principal': 'categoria',
+              'Descrição': 'descricao'
+            };
+            const campos = {};
+            corpo.split(/^###\s+/m).slice(1).forEach(secao => {
+              const linhas = secao.split('\n');
+              const rotulo = linhas.shift().trim();
+              let valor = linhas.join('\n').trim();
+              if (valor === '_No response_') valor = '';
+              if (rotulos[rotulo]) campos[rotulos[rotulo]] = valor;
+            });
+
+            const limpar = (t, max) => String(t || '').replace(/\s+/g, ' ').trim().slice(0, max);
+            const normalizarUrl = v => {
+              v = String(v || '').trim();
+              if (!v) return '';
+              if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+              try {
+                const u = new URL(v);
+                return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : '';
+              } catch { return ''; }
+            };
+            const slug = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '')
+              .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+
+            const novo = {
+              id: '',
+              nome: limpar(campos.nome, 80),
+              autora: limpar(campos.autora, 80),
+              url: normalizarUrl(campos.url),
+              rss: normalizarUrl(campos.rss),
+              categoria: limpar(campos.categoria, 40) || 'Outros',
+              descricao: limpar(campos.descricao, 220),
+              adicionado: new Date().toISOString().slice(0, 10)
+            };
+
+            const comentar = body => github.rest.issues.createComment({
+              owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, body
+            });
+
+            if (!novo.nome || !novo.url) {
+              await comentar('⚠️ Não consegui ler o nome ou o endereço do blog nesta solicitação. Confira os campos e aplique a etiqueta `aprovado` de novo.');
+              return 'erro';
+            }
+
+            const arquivo = 'blogs.json';
+            const lista = fs.existsSync(arquivo) ? JSON.parse(fs.readFileSync(arquivo, 'utf8')) : [];
+            const semBarra = u => u.replace(/\/$/, '').toLowerCase();
+            if (lista.some(b => semBarra(b.url || '') === semBarra(novo.url))) {
+              await comentar('ℹ️ Este blog já está no diretório. Vou fechar esta solicitação.');
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, state: 'closed'
+              });
+              return 'duplicado';
+            }
+
+            let id = slug(novo.nome) || `blog-${issue.number}`;
+            const ids = new Set(lista.map(b => b.id));
+            if (ids.has(id)) id = `${id}-${issue.number}`;
+            novo.id = id;
+
+            lista.unshift(novo);
+            fs.writeFileSync(arquivo, JSON.stringify(lista, null, 2) + '\n');
+            core.exportVariable('BLOG_NOME', novo.nome);
+            return 'ok';
+
+      - name: Salvar alteração
+        if: steps.inserir.outputs.result == 'ok'
+        env:
+          NUMERO: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blogs.json
+          git commit -m "Adiciona blog: ${BLOG_NOME} (#${NUMERO})"
+          git push
+
+      - name: Avisar e fechar solicitação
+        if: steps.inserir.outputs.result == 'ok'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const n = context.payload.issue.number;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner, repo: context.repo.repo, issue_number: n,
+              body: '🔥 Seu blog entrou no diretório da Brava! Em alguns minutos ele aparece no site. Bem-vinda à roda.'
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner, repo: context.repo.repo, issue_number: n, state: 'closed'
+            });

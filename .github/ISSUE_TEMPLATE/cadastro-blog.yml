@@ -1,0 +1,70 @@
+name: Cadastro de blog
+description: Inclua o seu blog no diretório da Brava.
+title: "[Cadastro] "
+labels: ["cadastro"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Conexão // resistência // pluralidade**
+        Obrigada por fazer parte da Brava! Confira os dados abaixo e envie. Depois da revisão da equipe, o seu blog entra automaticamente na lista.
+  - type: input
+    id: nome
+    attributes:
+      label: Nome do blog
+    validations:
+      required: true
+  - type: input
+    id: autora
+    attributes:
+      label: Seu nome
+      description: Como você quer ser creditada no diretório.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Endereço do blog
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: rss
+    attributes:
+      label: Feed RSS
+      description: "Opcional. Ex.: https://seublog.com/feed"
+      placeholder: https://
+    validations:
+      required: false
+  - type: dropdown
+    id: categoria
+    attributes:
+      label: Tema principal
+      options:
+        - Arte & Ilustração
+        - Literatura & Escrita
+        - Tecnologia
+        - Direito
+        - Ciência
+        - Política & Sociedade
+        - Cotidiano
+        - Música
+        - Educação
+        - Saúde & Bem-estar
+        - Outros
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição
+      description: Sobre o que você escreve? Até 220 caracteres.
+    validations:
+      required: true
+  - type: checkboxes
+    id: acordo
+    attributes:
+      label: Confirmação
+      options:
+        - label: O blog é feito por mulher cis ou pessoa trans e concordo que essas informações fiquem públicas no diretório.
+          required: true
