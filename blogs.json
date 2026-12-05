@@ -108,5 +108,25 @@
     "categoria": "Outros",
     "descricao": "Reflexões do dia a dia, arte, pesquisa org e sociedade",
     "adicionado": "2026-12-05"
+  },
+  {
+    "id": "cosmoliko",
+    "nome": "Cosmoliko",
+    "autora": "Eliel Guilhen",
+    "url": "https://cosmoliko.com/",
+    "rss": "https://cosmoliko.com/rss/",
+    "categoria": "Cotidiano",
+    "descricao": "Fragmentos do meu universo, o que me interessa no momento.",
+    "adicionado": "2026-12-05"
+  },
+  {
+    "id": "dados-e-dancas",
+    "nome": "Dados e danças",
+    "autora": "Fernando Simão",
+    "url": "https://dadosedancas.bearblog.dev/",
+    "rss": "https://dadosedancas.bearblog.dev/feed/",
+    "categoria": "Política & Sociedade",
+    "descricao": "Não-monogamia, big techs, mobilidade urbana, dança e talvez descarregue algo que esteja me fritando a cabeça.",
+    "adicionado": "2026-12-05"
   }
 ]
