@@ -8,5 +8,15 @@
     "categoria": "Política & Sociedade",
     "descricao": "Publicações da Brava: ensaios sobre abolicionismo penal, justiça criminal, crítica decolonial, gênero e a política do nosso tempo.",
     "adicionado": "2026-12-05"
+  },
+  {
+    "id": "simplifica",
+    "nome": "Simplifica",
+    "autora": "Maria Rita",
+    "url": "https://simplifica.bearblog.dev/",
+    "rss": "https://simplifica.bearblog.dev/feed/",
+    "categoria": "Política & Sociedade",
+    "descricao": "blog para simplificar conceitos, impactos e possibilidades políticas.",
+    "adicionado": "2026-12-05"
   }
 ]
