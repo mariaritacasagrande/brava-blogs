@@ -1,68 +1,12 @@
 [
   {
-    "id": "caderno-de-retalhos",
-    "nome": "Caderno de Retalhos",
-    "autora": "Ana",
-    "url": "https://example.com/caderno-de-retalhos",
-    "rss": "https://example.com/caderno-de-retalhos/feed.xml",
-    "categoria": "Literatura & Escrita",
-    "descricao": "Crônicas curtas, poemas de ônibus e anotações sobre escrever no meio da rotina.",
-    "adicionado": "2026-11-28",
-    "exemplo": true
-  },
-  {
-    "id": "tinta-e-barulho",
-    "nome": "Tinta e Barulho",
-    "autora": "Lua",
-    "url": "https://example.com/tinta-e-barulho",
-    "rss": "https://example.com/tinta-e-barulho/rss",
-    "categoria": "Arte & Ilustração",
-    "descricao": "Processo criativo, ilustração autoral e bastidores de zines feitas à mão.",
-    "adicionado": "2026-11-20",
-    "exemplo": true
-  },
-  {
-    "id": "codigo-aberto-e-afeto",
-    "nome": "Código Aberto & Afeto",
-    "autora": "Rafa",
-    "url": "https://example.com/codigo-e-afeto",
-    "rss": "https://example.com/codigo-e-afeto/index.xml",
-    "categoria": "Tecnologia",
-    "descricao": "Programação, software livre e como fazer a tecnologia caber na vida de quem foi deixada de fora dela.",
-    "adicionado": "2026-11-15",
-    "exemplo": true
-  },
-  {
-    "id": "direito-de-falar",
-    "nome": "Direito de Falar",
-    "autora": "Joana",
-    "url": "https://example.com/direito-de-falar",
-    "rss": "",
-    "categoria": "Direito",
-    "descricao": "Explicações acessíveis sobre direitos das mulheres e da população trans, sem juridiquês.",
-    "adicionado": "2026-11-02",
-    "exemplo": true
-  },
-  {
-    "id": "laboratorio-de-dentro",
-    "nome": "Laboratório de Dentro",
-    "autora": "Bia",
-    "url": "https://example.com/laboratorio-de-dentro",
-    "rss": "https://example.com/laboratorio-de-dentro/feed",
-    "categoria": "Ciência",
-    "descricao": "Divulgação científica escrita por uma bióloga que adora uma boa pergunta.",
-    "adicionado": "2026-10-21",
-    "exemplo": true
-  },
-  {
-    "id": "frequencia-brava",
-    "nome": "Frequência Brava",
-    "autora": "Nina",
-    "url": "https://example.com/frequencia-brava",
-    "rss": "https://example.com/frequencia-brava/feed.xml",
-    "categoria": "Música",
-    "descricao": "Resenhas e entrevistas com artistas independentes, mulheres e pessoas trans da cena brasileira.",
-    "adicionado": "2026-10-10",
-    "exemplo": true
+    "id": "brava",
+    "nome": "Brava",
+    "autora": "Coletivo Brava",
+    "url": "https://www.bravx.org/blog",
+    "rss": "https://www.bravx.org/blog-feed.xml",
+    "categoria": "Política & Sociedade",
+    "descricao": "Publicações da Brava: ensaios sobre abolicionismo penal, justiça criminal, crítica decolonial, gênero e a política do nosso tempo.",
+    "adicionado": "2026-12-05"
   }
 ]

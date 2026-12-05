@@ -152,13 +152,9 @@
 
   /* ---------- cadastro ---------- */
   .cadastro-grade{display:grid;grid-template-columns:1fr 1.15fr;gap:0;background:var(--preto)}
-  .colagem{position:relative;min-height:560px;padding:34px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:14px}
-  .colagem-titulo{grid-column:1/-1;font-family:var(--f-display);color:var(--creme);font-size:clamp(44px,5.4vw,74px);line-height:.95;filter:url(#onda-leve)}
-  .bloco{position:relative;overflow:hidden}
-  .bloco svg{width:100%;height:100%}
-  .b-verde{background:var(--verde);grid-row:2/4;padding:18px}
-  .b-lilas{background:var(--lilas)}
-  .b-vermelho{background:var(--vermelho);padding:14%}
+  .colagem{position:relative;background:var(--preto)}
+  .colagem img{display:block;width:100%;height:auto}
+  .colagem-titulo{position:absolute;left:6%;top:4.5%;width:30%;font-family:var(--f-mono);font-weight:700;color:var(--creme);font-size:clamp(17px,2.1vw,28px);line-height:1.05;text-transform:lowercase}
   .formulario{background:var(--papel);padding:42px 40px;position:relative}
   .formulario h3{font-family:var(--f-mono);font-size:34px;line-height:1;margin-bottom:8px;text-transform:lowercase}
   .formulario .intro{font-size:16px;margin-bottom:26px;max-width:520px}
@@ -232,7 +228,6 @@
 
   @media (max-width:900px){
     .cadastro-grade{grid-template-columns:1fr}
-    .colagem{min-height:420px}
     .passos{grid-template-columns:1fr}
     .selo-area{grid-template-columns:1fr}
     .rodape .wrap{grid-template-columns:1fr}
@@ -250,7 +245,6 @@
     .cabeca p{text-align:left}
     .duas{grid-template-columns:1fr}
     .formulario{padding:30px 20px}
-    .colagem{padding:20px}
     .selo-opcao{flex-direction:column;align-items:flex-start}
     .selo-opcao .previa{width:auto}
     .selo-codigo{padding:20px}
@@ -408,10 +402,8 @@
     <div class="wrap">
       <div class="cadastro-grade">
         <div class="colagem" aria-hidden="true">
+          <img src="assets/brava-colagem.svg" alt="" width="1020" height="1240">
           <div class="colagem-titulo">bota o seu blog na roda</div>
-          <div class="bloco b-verde"><svg><use href="#i-zigue"/></svg></div>
-          <div class="bloco b-lilas"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><use href="#i-rabisco"/></svg></div>
-          <div class="bloco b-vermelho"><svg><use href="#i-estrela"/></svg></div>
         </div>
 
         <form class="formulario" id="form" novalidate>
@@ -577,6 +569,18 @@ const CONFIG = {
   site: ''
 };
 
+/* Descobre o usuário e o repositório sozinho quando o site está no GitHub Pages
+   (ex.: https://usuario.github.io/brava-blogs/ → usuario/brava-blogs) */
+(function detectarRepositorio(){
+  if (!CONFIG.repo.startsWith('SEU-USUARIO')) return;
+  const host = location.hostname.toLowerCase();
+  if (!host.endsWith('.github.io')) return;
+  const usuario = host.replace('.github.io', '');
+  const pasta = location.pathname.split('/').filter(Boolean)[0];
+  const repositorio = (pasta && !pasta.includes('.')) ? pasta : host;
+  CONFIG.repo = `${usuario}/${repositorio}`;
+})();
+
 const CATEGORIAS = [
   'Arte & Ilustração','Literatura & Escrita','Tecnologia','Direito','Ciência',
   'Política & Sociedade','Cotidiano','Música','Educação','Saúde & Bem-estar','Outros'
@@ -584,12 +588,7 @@ const CATEGORIAS = [
 
 /* Usado só quando o blogs.json não pode ser lido (ex.: arquivo aberto direto do computador) */
 const DADOS_RESERVA = [
-  {id:'caderno-de-retalhos',nome:'Caderno de Retalhos',autora:'Ana',url:'https://example.com/caderno-de-retalhos',rss:'https://example.com/caderno-de-retalhos/feed.xml',categoria:'Literatura & Escrita',descricao:'Crônicas curtas, poemas de ônibus e anotações sobre escrever no meio da rotina.',adicionado:'2026-11-28',exemplo:true},
-  {id:'tinta-e-barulho',nome:'Tinta e Barulho',autora:'Lua',url:'https://example.com/tinta-e-barulho',rss:'https://example.com/tinta-e-barulho/rss',categoria:'Arte & Ilustração',descricao:'Processo criativo, ilustração autoral e bastidores de zines feitas à mão.',adicionado:'2026-11-20',exemplo:true},
-  {id:'codigo-aberto-e-afeto',nome:'Código Aberto & Afeto',autora:'Rafa',url:'https://example.com/codigo-e-afeto',rss:'https://example.com/codigo-e-afeto/index.xml',categoria:'Tecnologia',descricao:'Programação, software livre e como fazer a tecnologia caber na vida de quem foi deixada de fora dela.',adicionado:'2026-11-15',exemplo:true},
-  {id:'direito-de-falar',nome:'Direito de Falar',autora:'Joana',url:'https://example.com/direito-de-falar',rss:'',categoria:'Direito',descricao:'Explicações acessíveis sobre direitos das mulheres e da população trans, sem juridiquês.',adicionado:'2026-11-02',exemplo:true},
-  {id:'laboratorio-de-dentro',nome:'Laboratório de Dentro',autora:'Bia',url:'https://example.com/laboratorio-de-dentro',rss:'https://example.com/laboratorio-de-dentro/feed',categoria:'Ciência',descricao:'Divulgação científica escrita por uma bióloga que adora uma boa pergunta.',adicionado:'2026-10-21',exemplo:true},
-  {id:'frequencia-brava',nome:'Frequência Brava',autora:'Nina',url:'https://example.com/frequencia-brava',rss:'https://example.com/frequencia-brava/feed.xml',categoria:'Música',descricao:'Resenhas e entrevistas com artistas independentes, mulheres e pessoas trans da cena brasileira.',adicionado:'2026-10-10',exemplo:true}
+  {id:'brava',nome:'Brava',autora:'Coletivo Brava',url:'https://www.bravx.org/blog',rss:'https://www.bravx.org/blog-feed.xml',categoria:'Política & Sociedade',descricao:'Publicações da Brava: ensaios sobre abolicionismo penal, justiça criminal, crítica decolonial, gênero e a política do nosso tempo.',adicionado:'2026-12-05'}
 ];
 
 const CORES = ['vermelho','verde','lilas','azul','amarelo','preto'];
