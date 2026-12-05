@@ -6,7 +6,7 @@
 <title>Brava — Diretório de Blogs</title>
 <meta name="description" content="Diretório de blogs da Brava: um espaço de conexão para trabalhos de mulheres cis e pessoas trans. Cadastre o seu blog ou RSS.">
 <meta property="og:title" content="Brava — Diretório de Blogs">
-<meta property="og:description" content="Conexão // resistência // pluralidade. Encontre e cadastre blogs de mulheres cis e pessoas trans.">
+<meta property="og:description" content="Conexão // resistência // memória. Encontre e cadastre blogs de mulheres cis e pessoas trans.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Bowlby+One&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
@@ -199,6 +199,29 @@
   .selo-codigo .botao.claro{background:var(--creme)}
   .selo-codigo .acoes{display:flex;gap:10px;flex-wrap:wrap}
 
+  /* ---------- webring ---------- */
+  .anel-escolha{background:var(--creme);padding:18px;margin-bottom:14px}
+  .anel-escolha label{display:block;font-family:var(--f-mono);font-weight:700;font-size:15px;margin-bottom:8px}
+  .anel-escolha select{width:100%}
+  .anel-escolha p{font-family:var(--f-mono);font-size:13px;margin-top:8px;opacity:.75}
+  .selo-codigo .vitrine.anel-vitrine{display:block;padding:20px;color:var(--preto)}
+  .anel-vitrine a{color:var(--preto)}
+  .anel-aviso{font-family:var(--f-mono);font-size:13px;background:var(--amarelo);color:var(--preto);padding:8px 12px;margin-bottom:14px}
+  .tutorial{margin-top:34px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-items:start}
+  .tutorial details{background:var(--creme);border:2px solid var(--preto)}
+  .tutorial summary{cursor:pointer;list-style:none;font-family:var(--f-mono);font-weight:700;font-size:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .tutorial summary::-webkit-details-marker{display:none}
+  .tutorial summary::after{content:"+";font-size:22px;line-height:1}
+  .tutorial details[open] summary{background:var(--preto);color:var(--creme)}
+  .tutorial details[open] summary::after{content:"–"}
+  .tutorial ol{padding:16px 18px 18px 38px;font-size:15.5px;line-height:1.5}
+  .tutorial li+li{margin-top:6px}
+  .tutorial code{font-family:var(--f-mono);font-size:14px;background:var(--papel);padding:1px 5px}
+  .anel-como{display:flex;gap:16px;align-items:flex-start;margin-top:22px;background:var(--preto);color:var(--creme);padding:20px 22px}
+  .anel-como img{width:46px;height:46px;flex:none}
+  .anel-como p{font-size:15.5px}
+  .anel-como strong{font-family:var(--f-mono)}
+
   /* ---------- como funciona ---------- */
   .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
   .passo{background:var(--creme);padding:26px;position:relative}
@@ -230,6 +253,7 @@
     .cadastro-grade{grid-template-columns:1fr}
     .passos{grid-template-columns:1fr}
     .selo-area{grid-template-columns:1fr}
+    .tutorial{grid-template-columns:1fr}
     .rodape .wrap{grid-template-columns:1fr}
     .rodape-texto{text-align:left}
   }
@@ -332,6 +356,7 @@
       <a href="#como-funciona">como funciona</a>
       <a href="#" id="baixar-opml-topo">opml</a>
       <a href="#selo">selo</a>
+      <a href="#webring">webring</a>
       <a href="#cadastro" class="cta">cadastrar blog</a>
     </nav>
   </div>
@@ -347,8 +372,8 @@
     <div class="hero-info">
       <img class="selo" src="assets/brava-icone.svg" alt="" width="140" height="140">
       <div class="hero-texto">
-        <p class="tags-linha">Conexão // resistência // pluralidade</p>
-        <p>O diretório de blogs da Brava reúne escritas, pesquisas e criações de mulheres cis e pessoas trans. Um lugar para descobrir vozes, seguir feeds e fazer o seu blog circular.</p>
+        <p class="tags-linha">Conexão // resistência // memória</p>
+        <p>O diretório de blogs da Brava é um experimento de aula. Reúne escritas, pesquisas e criações dos participantes da Oficina de Blogs Pessoais da Brava. Um lugar para descobrir vozes, seguir feeds e fazer o seu blog circular.</p>
         <div class="numeros" aria-live="polite">
           <div><strong id="n-blogs">0</strong><span>blogs</span></div>
           <div><strong id="n-rss">0</strong><span>com rss</span></div>
@@ -366,8 +391,8 @@
   <section id="diretorio">
     <div class="wrap">
       <div class="cabeca">
-        <h2 class="titulo">blogs <em>bravos</em></h2>
-        <p>Indique uma mina, uma mana, uma amiga que escreve. Aqui toda voz tem endereço.</p>
+        <h2 class="titulo">Brava <em>blogs</em></h2>
+        <p>Cadastre seu blog :) </p>
       </div>
 
       <p class="aviso-local" id="aviso-local">Mostrando dados de exemplo: o arquivo blogs.json não pôde ser carregado (abra o site pelo GitHub Pages ou por um servidor local).</p>
@@ -376,7 +401,7 @@
         <label class="busca">
           <span class="sr">Buscar blogs</span>
           <svg aria-hidden="true"><use href="#i-lupa"/></svg>
-          <input type="search" id="busca" placeholder="buscar por nome, autora ou assunto" autocomplete="off">
+          <input type="search" id="busca" placeholder="buscar por nome, autoria ou assunto" autocomplete="off">
         </label>
         <label>
           <span class="sr">Ordenar</span>
@@ -408,7 +433,7 @@
 
         <form class="formulario" id="form" novalidate>
           <h3>conexão brava</h3>
-          <p class="intro">Preencha os dados e envie. O cadastro vira uma solicitação no GitHub e, depois de revisado pela equipe Brava, o seu blog entra automaticamente na lista.</p>
+          <p class="intro">Preencha os dados e clique em enviar. Seu pedido chega direto para a equipe Brava e, depois de revisado, o seu blog entra automaticamente na lista e no webring. Não precisa criar conta em lugar nenhum.</p>
 
           <div class="campo" data-campo="nome">
             <label for="f-nome">Nome do blog</label>
@@ -430,11 +455,11 @@
             </div>
             <div class="campo" data-campo="rss">
               <label for="f-rss">Feed RSS <small>(opcional)</small></label>
-              <input id="f-rss" name="rss" type="url" inputmode="url" placeholder="https://.../feed">
+              <input id="f-rss" name="rss" type="url" inputmode="url" placeholder="https://seublog.bearblog.dev/feed/">
               <p class="msg-erro">Esse endereço de feed não parece válido.</p>
             </div>
           </div>
-          <p class="campo ajuda" style="margin-top:-10px">Não sabe o RSS? Muitos blogs usam <b>/feed</b> (WordPress), <b>/rss</b> ou <b>/feed.xml</b>. Pode deixar em branco.</p>
+          <p class="campo ajuda" style="margin-top:-10px">No Bear Blog, o feed é o endereço do blog seguido de <b>/feed/</b>, e a gente preenche sozinho. Em outros blogs, costuma ser <b>/feed</b> (WordPress) ou <b>/rss</b>. Pode deixar em branco.</p>
 
           <div class="campo" data-campo="categoria">
             <label for="f-categoria">Tema principal</label>
@@ -462,12 +487,11 @@
           </div>
 
           <div class="resultado" id="resultado" role="status">
-            <h4>quase lá!</h4>
-            <p id="resultado-texto">Uma nova aba do GitHub foi aberta com o cadastro preenchido. É só conferir e clicar em <b>Submit new issue</b>. Se a aba não abriu, use o botão abaixo.</p>
-            <pre id="resultado-json"></pre>
-            <div class="acoes">
-              <a class="botao vermelho" id="link-issue" href="#" target="_blank" rel="noopener">abrir no GitHub ↗</a>
-              <button class="botao" type="button" id="copiar-json">copiar dados</button>
+            <h4 id="resultado-titulo">cadastro enviado!</h4>
+            <p id="resultado-texto">Recebemos o seu blog. Depois da revisão da equipe Brava, ele aparece aqui no diretório e entra no webring.</p>
+            <div class="acoes" id="resultado-acoes">
+              <a class="botao vermelho" href="#webring">pegar o código do webring</a>
+              <a class="botao" href="#selo">pegar o selo</a>
             </div>
           </div>
         </form>
@@ -512,6 +536,127 @@
     </div>
   </section>
 
+  <!-- webring -->
+  <section id="webring">
+    <div class="wrap">
+      <div class="cabeca">
+        <h2 class="titulo">webring <em>brava</em></h2>
+        <p>Um anel de blogs: cada blog aponta para o próximo, e quem lê vai circulando pela roda inteira.</p>
+      </div>
+      <div class="selo-area">
+        <div>
+          <div class="anel-escolha">
+            <label for="anel-blog">1. escolha o seu blog</label>
+            <select id="anel-blog"><option value="">carregando blogs…</option></select>
+            <p>Seu blog ainda não aparece? <a href="#cadastro">Cadastre primeiro</a>: depois da aprovação ele entra no anel.</p>
+          </div>
+          <div class="selo-opcoes" id="anel-opcoes" role="group" aria-label="Escolha o modelo do webring">
+            <button class="selo-opcao" type="button" data-anel="barra" aria-pressed="true">
+              <span><strong>2. barra</strong><span>logo no centro, setas dos lados · para o rodapé</span></span>
+            </button>
+            <button class="selo-opcao" type="button" data-anel="compacto" aria-pressed="false">
+              <span><strong>2. compacto</strong><span>caixinha quadrada · para a barra lateral</span></span>
+            </button>
+            <button class="selo-opcao" type="button" data-anel="markdown" aria-pressed="false">
+              <span><strong>2. markdown</strong><span>para o Bear Blog gratuito · vai no menu de navegação</span></span>
+            </button>
+            <button class="selo-opcao" type="button" data-anel="texto" aria-pressed="false">
+              <span><strong>2. só texto</strong><span>uma linha discreta · combina com qualquer tema</span></span>
+            </button>
+          </div>
+        </div>
+        <div class="selo-codigo">
+          <h3>3. copie o código completo</h3>
+          <p>É assim que o webring vai aparecer no seu blog. As setas levam para o blog anterior, para o próximo e para um blog sorteado.</p>
+          <div class="vitrine anel-vitrine" id="anel-vitrine"></div>
+          <p class="anel-aviso" id="anel-aviso">Escolha o seu blog no passo 1 para o código saber de onde a pessoa está saindo.</p>
+          <label class="sr" for="anel-html">Código do webring</label>
+          <textarea id="anel-html" readonly spellcheck="false"></textarea>
+          <div class="acoes">
+            <button class="botao" type="button" id="copiar-anel">copiar código completo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="anel-como">
+        <img src="assets/brava-icone.svg" alt="" width="46" height="46">
+        <p><strong>como a roda gira:</strong> os blogs ficam em anel, na ordem em que entraram no diretório. “Próximo” leva para o blog seguinte, “anterior” para o de antes, e o último volta para o primeiro. Quando um blog novo é aprovado, ele entra na roda sozinho, sem ninguém precisar mudar o código.</p>
+      </div>
+
+      <div class="tutorial">
+        <details open>
+          <summary>Bear Blog com upgrade</summary>
+          <ol>
+            <li>Escolha o modelo <b>barra</b> ou <b>compacto</b> e copie o código.</li>
+            <li>No painel do Bear (<code>bearblog.dev/dashboard</code>), clique no nome do seu blog e depois em <b>Settings</b>.</li>
+            <li>Clique em <b>Header and footer directives</b>.</li>
+            <li>Cole o código no campo <b>Footer directive</b> (o de baixo, e não o <i>Head</i>) e salve. O webring aparece no rodapé de todas as páginas.</li>
+          </ol>
+        </details>
+        <details open>
+          <summary>Bear Blog gratuito</summary>
+          <ol>
+            <li>Escolha o modelo <b>markdown</b> e copie o código.</li>
+            <li>No painel do Bear, abra a área de navegação do blog (<b>Nav</b>), onde ficam links como <code>[Home](/)</code> e <code>[Blog](/blog/)</code>.</li>
+            <li>Cole o código no fim, depois dos links que já existem, e salve. O webring aparece no menu de todas as páginas.</li>
+            <li>Também dá para colar o mesmo código no fim de um post ou da página inicial.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>WordPress</summary>
+          <ol>
+            <li>No painel, vá em <b>Aparência → Widgets</b> (ou <b>Aparência → Editor</b> nos temas de blocos).</li>
+            <li>Escolha onde o webring vai ficar, como o rodapé ou a barra lateral, e clique em <b>+</b>.</li>
+            <li>Busque o bloco <b>HTML personalizado</b> e adicione.</li>
+            <li>Cole o código e clique em <b>Atualizar</b> ou <b>Salvar</b>.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>Wix</summary>
+          <ol>
+            <li>Abra o editor do site e vá à página ou ao rodapé onde o webring vai ficar.</li>
+            <li>Clique em <b>Adicionar elementos (+) → Incorporar código → Incorporar HTML</b>.</li>
+            <li>Clique em <b>Inserir código</b>, mantenha a opção <b>Código</b>, cole e clique em <b>Atualizar</b>.</li>
+            <li>Ajuste o tamanho da caixa para o webring aparecer inteiro e clique em <b>Publicar</b>.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>Blogger</summary>
+          <ol>
+            <li>No painel, clique em <b>Layout</b>.</li>
+            <li>Na área onde o webring vai ficar, clique em <b>Adicionar um gadget</b>.</li>
+            <li>Escolha <b>HTML/JavaScript</b>, cole o código no campo de conteúdo e deixe o título em branco.</li>
+            <li>Clique em <b>Salvar</b> e depois em <b>Salvar organização</b>.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>Site próprio, Neocities ou GitHub Pages</summary>
+          <ol>
+            <li>Abra o arquivo HTML da página, de preferência o modelo que se repete em todas as páginas.</li>
+            <li>Cole o código onde o webring vai aparecer, geralmente logo antes de <code>&lt;/footer&gt;</code> ou de <code>&lt;/body&gt;</code>.</li>
+            <li>Salve e publique o arquivo.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>Tumblr</summary>
+          <ol>
+            <li>Vá em <b>Editar aparência → Editar tema → Editar HTML</b>.</li>
+            <li>Procure por <code>&lt;/body&gt;</code> e cole o código logo antes dessa linha.</li>
+            <li>Clique em <b>Atualizar prévia</b> e depois em <b>Salvar</b>.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>Substack, Medium e outras plataformas sem HTML</summary>
+          <ol>
+            <li>Essas plataformas não aceitam colar código, mas dá para entrar na roda com links comuns.</li>
+            <li>Escolha o modelo <b>markdown</b> para ver os links completos de cada seta.</li>
+            <li>No rodapé dos seus posts ou na página “sobre”, escreva <b>← anterior · webring Brava · próximo →</b> e coloque em cada palavra o link correspondente.</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- como funciona -->
   <section id="como-funciona">
     <div class="wrap">
@@ -523,7 +668,7 @@
         <article class="passo">
           <div class="passo-num">01</div>
           <h3>cadastre</h3>
-          <p>Envie o endereço do seu blog e, se tiver, o feed RSS. O formulário abre uma solicitação pública no GitHub.</p>
+          <p>Preencha o formulário com o endereço do seu blog. É só isso: sem login e sem conta em nenhum serviço.</p>
         </article>
         <article class="passo">
           <div class="passo-num">02</div>
@@ -545,7 +690,7 @@
   <div class="wrap">
     <div class="rodape-marca"><img src="assets/brava-logo-creme.svg" alt="Brava" width="520" height="195"></div>
     <div class="rodape-texto">
-      <p>Conexão // resistência // pluralidade</p>
+      <p>Conexão // resistência // memória</p>
       <p>Um espaço para ampliar vozes, um lugar seguro e acolhedor.</p>
       <p><a href="#cadastro">cadastrar um blog</a> · <a href="#" id="link-repo" target="_blank" rel="noopener">código no GitHub</a></p>
     </div>
@@ -566,7 +711,10 @@ const CONFIG = {
   template: 'cadastro-blog.yml',
   arquivoDados: 'blogs.json',
   // endereço público do site (opcional). Ex.: 'https://seu-usuario.github.io/brava-blogs/'
-  site: ''
+  site: '',
+  // link pré-preenchido do Formulário Google que recebe os cadastros
+  // (preencha as perguntas com NOME, AUTORIA, ENDERECO, RSS, TEMA e DESCRICAO e cole o link aqui)
+  formulario: ''
 };
 
 /* Descobre o usuário e o repositório sozinho quando o site está no GitHub Pages
@@ -630,6 +778,7 @@ async function carregar(){
   montarChips();
   montarFaixa();
   render();
+  preencherAnel();
 }
 
 function atualizarNumeros(){
@@ -656,7 +805,7 @@ function montarChips(){
 
 function montarFaixa(){
   const nomes = estado.blogs.slice(0, 8).map(b => b.nome);
-  const frases = ['se liga nos blogs incríveis dessa semana', ...nomes, 'indique uma mina que escreve', 'conexão brava'];
+  const frases = ['se liga nos blogs incríveis dessa semana', ...nomes, 'cadastre seu blog', 'conexão brava'];
   const icones = ['i-estrela','i-aneis','i-chama'];
   const cores = ['var(--vermelho)','var(--amarelo)','var(--lilas)','var(--verde)'];
   const bloco = frases.map((f,i) =>
@@ -789,19 +938,38 @@ function validar(form){
   return ok ? d : null;
 }
 
-function linkIssue(d){
-  const p = new URLSearchParams({
-    template: CONFIG.template,
-    title: `[Cadastro] ${d.nome}`,
-    labels: 'cadastro',
-    nome: d.nome,
-    autora: d.autora,
-    url: d.url,
-    rss: d.rss,
-    categoria: d.categoria,
-    descricao: d.descricao
-  });
-  return `https://github.com/${CONFIG.repo}/issues/new?${p.toString()}`;
+/* Lê o link pré-preenchido do Formulário Google e descobre o código de cada pergunta */
+function lerFormulario(){
+  if (!CONFIG.formulario) return null;
+  try{
+    const u = new URL(CONFIG.formulario);
+    const mapa = { NOME:'nome', AUTORIA:'autora', ENDERECO:'url', RSS:'rss', TEMA:'categoria', DESCRICAO:'descricao' };
+    const campos = {};
+    u.searchParams.forEach((valor, chave) => {
+      const k = mapa[semAcento(valor).toUpperCase().trim()];
+      if (k && chave.startsWith('entry.')) campos[k] = chave;
+    });
+    if (!campos.nome || !campos.url) return null;
+    const base = u.origin + u.pathname.replace(/\/viewform.*$/, '');
+    return { envio: base + '/formResponse', ver: base + '/viewform', campos };
+  }catch{ return null; }
+}
+function linkFormulario(f, d){
+  const p = new URLSearchParams({ usp: 'pp_url' });
+  Object.entries(f.campos).forEach(([k, entrada]) => { if (d[k]) p.set(entrada, d[k]); });
+  return `${f.ver}?${p.toString()}`;
+}
+async function enviarCadastro(d){
+  const f = lerFormulario();
+  if (!f) return { ok: false, motivo: 'config' };
+  const corpo = new URLSearchParams();
+  Object.entries(f.campos).forEach(([k, entrada]) => corpo.set(entrada, d[k] || ''));
+  try{
+    await fetch(f.envio, { method: 'POST', mode: 'no-cors', body: corpo });
+    return { ok: true };
+  }catch{
+    return { ok: false, motivo: 'rede', link: linkFormulario(f, d) };
+  }
 }
 
 function iniciarFormulario(){
@@ -818,10 +986,11 @@ function iniciarFormulario(){
   form.addEventListener('reset', () => {
     form.querySelectorAll('.erro').forEach(x => x.classList.remove('erro'));
     $('#resultado').classList.remove('ativo');
-    $('#contador').textContent = '0';
+    setTimeout(() => { $('#contador').textContent = '0'; });
   });
+  $('[type="reset"]', form).addEventListener('click', () => $('#resultado').classList.remove('ativo'));
 
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const d = validar(form);
     if (!d){
@@ -835,24 +1004,36 @@ function iniciarFormulario(){
       toast(`esse blog já está na lista como “${duplicado.nome}”`);
       return;
     }
-    const registro = { id: slug(d.nome), ...d, adicionado: new Date().toISOString().slice(0,10) };
-    $('#resultado-json').textContent = JSON.stringify(registro, null, 2);
-    const link = linkIssue(d);
-    $('#link-issue').href = link;
-    const configurado = !CONFIG.repo.startsWith('SEU-USUARIO');
-    if (configurado){
-      window.open(link, '_blank', 'noopener');
-      $('#resultado-texto').innerHTML = 'Uma nova aba do GitHub foi aberta com o cadastro preenchido. É só conferir e clicar em <b>Create</b>. Se a aba não abriu, use o botão abaixo.';
+    const botao = form.querySelector('[type="submit"]');
+    botao.disabled = true; botao.textContent = 'enviando…';
+    const r = await enviarCadastro(d);
+    botao.disabled = false; botao.textContent = 'enviar cadastro ↗';
+    if (r.ok){
+      $('#resultado-titulo').textContent = 'cadastro enviado!';
+      $('#resultado-texto').textContent = `Recebemos o “${d.nome}”. Depois da revisão da equipe Brava, ele aparece aqui no diretório e entra no webring. Enquanto isso, já dá para pegar o código do webring e o selo.`;
+      $('#resultado-acoes').innerHTML = '<a class="botao vermelho" href="#webring">pegar o código do webring</a><a class="botao" href="#selo">pegar o selo</a>';
+      form.reset();
+      $('#resultado').classList.add('ativo');
+    }else if (r.motivo === 'rede'){
+      $('#resultado-titulo').textContent = 'quase lá!';
+      $('#resultado-texto').textContent = 'A conexão falhou na hora de enviar. Clique no botão abaixo: o formulário abre com tudo preenchido, e é só apertar “Enviar”.';
+      $('#resultado-acoes').innerHTML = `<a class="botao vermelho" href="${esc(r.link)}" target="_blank" rel="noopener">abrir formulário ↗</a>`;
+      $('#resultado').classList.add('ativo');
     }else{
-      $('#resultado-texto').innerHTML = 'O repositório do diretório ainda não foi configurado. Copie os dados abaixo e envie para a equipe Brava.';
+      $('#resultado-titulo').textContent = 'cadastro ainda não está aberto';
+      $('#resultado-texto').textContent = 'O formulário de cadastro ainda está sendo configurado pela equipe Brava. Volte em breve!';
+      $('#resultado-acoes').innerHTML = '';
+      $('#resultado').classList.add('ativo');
     }
-    $('#resultado').classList.add('ativo');
     $('#resultado').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 
-  $('#copiar-json').addEventListener('click', async () => {
-    try{ await navigator.clipboard.writeText($('#resultado-json').textContent); toast('dados copiados'); }
-    catch{ toast('não deu para copiar, selecione o texto manualmente'); }
+  /* Bear Blog: preenche o RSS sozinho */
+  $('#f-url').addEventListener('change', () => {
+    const rss = $('#f-rss');
+    const u = normalizarUrl($('#f-url').value);
+    if (!u || rss.value.trim()) return;
+    if (new URL(u).hostname.endsWith('bearblog.dev')) rss.value = new URL(u).origin + '/feed/';
   });
 }
 
@@ -872,7 +1053,7 @@ function mostrarSelo(tipo){
   const base = enderecoSite();
   const img = `${base}assets/${s.arquivo}`;
   const codigo = `<a href="${base}" target="_blank" rel="noopener" title="Participante do diretório de blogs Brava">\n  <img src="${img}" width="${s.w}" height="${s.h}" alt="Participante Brava — diretório de blogs" style="border:0">\n</a>`;
-  $('#selo-html').value = codigo;
+  $('#selo-html').value = entidades(codigo);
   $('#selo-vitrine').innerHTML = `<img src="assets/${s.arquivo}" width="${s.w}" height="${s.h}" alt="Prévia do selo ${tipo}">`;
   $('#baixar-selo').href = `assets/${s.arquivo}`;
   $('#baixar-selo').setAttribute('download', s.arquivo);
@@ -889,6 +1070,100 @@ function iniciarSelo(){
   mostrarSelo('quadrado');
 }
 
+/* ---------- webring ---------- */
+/* troca acentos por entidades HTML: o código funciona em qualquer blog, seja qual for a codificação */
+const entidades = t => t.replace(/[^\x00-\x7F]/g, c => `&#${c.codePointAt(0)};`);
+const anel = { modelo: 'barra', blog: '' };
+function linkAnel(base, ir){
+  const p = new URLSearchParams();
+  if (anel.blog) p.set('blog', anel.blog);
+  p.set('ir', ir);
+  return `${base}webring.html?${p.toString().replace(/&/g, '&amp;')}`;
+}
+function codigoAnel(){ const c = codigoAnelBruto(); return anel.modelo === 'markdown' ? c : entidades(c); }
+function codigoAnelBruto(){
+  const base = enderecoSite();
+  const ant = linkAnel(base, 'anterior'), prox = linkAnel(base, 'proximo'), sorte = linkAnel(base, 'aleatorio');
+  const logo = `${base}assets/brava-logo-creme.svg`, icone = `${base}assets/brava-icone.svg`;
+  const lnk = 'color:#e9e1d6;text-decoration:none;font-weight:bold;';
+  const faixa = '<div style="height:6px;background:linear-gradient(90deg,#cf372d 0 20%,#efd768 20% 40%,#1f8a45 40% 60%,#2335c2 60% 80%,#a87fc2 80% 100%);"></div>';
+  const fonte = "font-family:'Courier Prime','Courier New',Courier,monospace;";
+  if (anel.modelo === 'barra') return `<!-- webring Brava -->
+<div style="max-width:560px;margin:24px auto;background:#1a1a1a;color:#e9e1d6;${fonte}font-size:15px;line-height:1.3;">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;">
+    <a href="${ant}" target="_top" rel="noopener" style="${lnk}">&larr; anterior</a>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;">
+      <a href="${base}" target="_top" rel="noopener" title="Webring Brava" style="display:block;"><img src="${logo}" alt="Brava" width="92" height="34" style="display:block;border:0;height:34px;width:auto;"></a>
+      <span>webring &middot; <a href="${sorte}" target="_top" rel="noopener" style="color:#e9e1d6;">sortear</a></span>
+    </div>
+    <a href="${prox}" target="_top" rel="noopener" style="${lnk}">próximo &rarr;</a>
+  </div>
+  ${faixa}
+</div>
+<!-- /webring Brava -->`;
+  if (anel.modelo === 'compacto') return `<!-- webring Brava -->
+<div style="width:200px;margin:16px auto;background:#1a1a1a;color:#e9e1d6;${fonte}font-size:14px;line-height:1.3;text-align:center;">
+  ${faixa}
+  <div style="padding:14px 14px 12px;">
+    <a href="${base}" target="_top" rel="noopener" title="Webring Brava" style="display:block;text-decoration:none;color:#e9e1d6;">
+      <img src="${icone}" alt="" width="40" height="40" style="display:block;border:0;margin:0 auto 8px;">
+      <img src="${logo}" alt="Brava" width="120" height="45" style="display:block;border:0;margin:0 auto;height:auto;max-width:120px;">
+      <span style="display:block;font-size:12px;margin-top:4px;">webring de blogs</span>
+    </a>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:2px solid #cf372d;">
+      <a href="${ant}" target="_top" rel="noopener" title="Blog anterior" style="${lnk}font-size:18px;">&larr;</a>
+      <a href="${sorte}" target="_top" rel="noopener" title="Blog sorteado" style="${lnk}font-size:13px;">sortear</a>
+      <a href="${prox}" target="_top" rel="noopener" title="Próximo blog" style="${lnk}font-size:18px;">&rarr;</a>
+    </div>
+  </div>
+</div>
+<!-- /webring Brava -->`;
+  if (anel.modelo === 'markdown'){
+    const cru = ir => linkAnel(base, ir).replace(/&amp;/g, '&');
+    return `[← anterior](${cru('anterior')}) [webring Brava](${base}) [sortear](${cru('aleatorio')}) [próximo →](${cru('proximo')})`;
+  }
+  return `<!-- webring Brava -->
+<p style="text-align:center;${fonte}font-size:15px;margin:20px 0;">
+  <a href="${ant}" target="_top" rel="noopener">&larr; anterior</a> &middot;
+  <a href="${base}" target="_top" rel="noopener">webring Brava</a> &middot;
+  <a href="${sorte}" target="_top" rel="noopener">sortear</a> &middot;
+  <a href="${prox}" target="_top" rel="noopener">próximo &rarr;</a>
+</p>
+<!-- /webring Brava -->`;
+}
+function mostrarAnel(){
+  const codigo = codigoAnel();
+  $('#anel-html').value = codigo;
+  $('#anel-vitrine').innerHTML = anel.modelo === 'markdown'
+    ? '<p style="text-align:center;font-family:var(--f-mono);font-size:15px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap">' +
+      [...codigo.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].map(m => `<a href="${esc(m[2])}">${esc(m[1])}</a>`).join('') + '</p>'
+    : codigo;
+  $('#anel-aviso').style.display = anel.blog ? 'none' : 'block';
+  document.querySelectorAll('#anel-opcoes .selo-opcao').forEach(b => b.setAttribute('aria-pressed', b.dataset.anel === anel.modelo ? 'true' : 'false'));
+}
+function preencherAnel(){
+  const sel = $('#anel-blog');
+  const lista = [...estado.blogs].sort((a,b) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' }));
+  sel.innerHTML = '<option value="">escolha o seu blog</option>' +
+    lista.map(b => `<option value="${esc(b.id || slug(b.nome))}">${esc(b.nome)}${b.autora ? ' — ' + esc(b.autora) : ''}</option>`).join('');
+  if (anel.blog) sel.value = anel.blog;
+  mostrarAnel();
+}
+function iniciarAnel(){
+  $('#anel-opcoes').addEventListener('click', e => {
+    const b = e.target.closest('.selo-opcao'); if (!b) return;
+    anel.modelo = b.dataset.anel; mostrarAnel();
+  });
+  $('#anel-blog').addEventListener('change', e => { anel.blog = e.target.value; mostrarAnel(); });
+  $('#anel-vitrine').addEventListener('click', e => { if (e.target.closest('a')) { e.preventDefault(); toast('na prévia os links não navegam: cole o código no seu blog'); } });
+  $('#copiar-anel').addEventListener('click', async () => {
+    if (!anel.blog) toast('dica: escolha o seu blog no passo 1 antes de copiar');
+    try { await navigator.clipboard.writeText($('#anel-html').value); if (anel.blog) toast('código do webring copiado'); }
+    catch { $('#anel-html').select(); toast('selecione o código e copie com Ctrl+C'); }
+  });
+  mostrarAnel();
+}
+
 /* ---------- início ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   $('#busca').addEventListener('input', e => { estado.busca = e.target.value; render(); });
@@ -899,6 +1174,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#link-repo').href = `https://github.com/${CONFIG.repo}`;
   iniciarFormulario();
   iniciarSelo();
+  iniciarAnel();
   carregar();
 });
 </script>
