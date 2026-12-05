@@ -18,5 +18,95 @@
     "categoria": "Política & Sociedade",
     "descricao": "blog para simplificar conceitos, impactos e possibilidades políticas.",
     "adicionado": "2026-12-05"
+  },
+  {
+    "id": "felipe-techdemo",
+    "nome": "Felipe@TechDemo",
+    "autora": "Felipe",
+    "url": "https://techdemo.com.br/",
+    "rss": "https://techdemo.com.br/feed/",
+    "categoria": "Outros",
+    "descricao": "Vida pessoal, Arte e Tech.",
+    "adicionado": "2026-12-05"
+  },
+  {
+    "id": "sandviche-de-frango",
+    "nome": "sandviche de frango",
+    "autora": "maré",
+    "url": "https://pvnkn1.bearblog.dev/",
+    "rss": "https://pvnkn1.bearblog.dev/feed/",
+    "categoria": "Outros",
+    "descricao": "um pouco de tudo que eu gosto: fetiche, arte, comida, receitas, política, anarkismo, ideias e mídas qveer etc",
+    "adicionado": "2026-12-05"
+  },
+  {
+    "id": "lena-five",
+    "nome": "Lena Five",
+    "autora": "Lena Five",
+    "url": "https://lenafive.bearblog.dev/",
+    "rss": "https://lenafive.bearblog.dev/feed",
+    "categoria": "Literatura & Escrita",
+    "descricao": "Poemas autorais e o que mais eu quiser.",
+    "adicionado": "2026-12-05"
+  },
+  {
+    "id": "mainha-que-falou",
+    "nome": "Mainha que falou",
+    "autora": "Tatiana Paiva",
+    "url": "https://mainhaquefalou.bearblog.dev/",
+    "rss": "https://mainhaquefalou.bearblog.dev/feed/",
+    "categoria": "Cotidiano",
+    "descricao": "Eu não consegui escolher um tema único porque penso num conteúdo mais expontâneo. Mas imagino que eu vá escrever sobre o que vivo, como mulher, mãe, filha, doutoranda, professora, esposa, irmã, baiana...",
+    "adicionado": "2026-12-05"
+  },
+  {
+    "id": "humanus-vet",
+    "nome": "Humanus Vet",
+    "autora": "Gael",
+    "url": "https://humanusvet.bearblog.dev/",
+    "rss": "https://humanusvet.bearblog.dev/feed/",
+    "categoria": "Política & Sociedade",
+    "descricao": "Filosofia, saúde mental e administração aplicada em medicina veterinária e na relação humano-animal.",
+    "adicionado": "2026-12-05"
+  },
+  {
+    "id": "caderno-de-mercurio",
+    "nome": "Caderno de Mercúrio",
+    "autora": "Thyana Hacla",
+    "url": "https://cadernodemercurio.bearblog.dev/",
+    "rss": "https://cadernodemercurio.bearblog.dev/feed/",
+    "categoria": "Literatura & Escrita",
+    "descricao": "Contos, poemas, ensaios, pensamentos, analises astrológicas e outras escritas que nascem da experiência existir atravessada pela força da palavra. Escrevo para inventar quem sou.",
+    "adicionado": "2026-12-05"
+  },
+  {
+    "id": "idiomamix",
+    "nome": "IdiomaMix",
+    "autora": "Fafáu",
+    "url": "https://idiomamix.bearblog.dev/",
+    "rss": "https://idiomamix.bearblog.dev/feed/",
+    "categoria": "Educação",
+    "descricao": "Escrevo sobre as quatro habilidades linguísticas em diferentes idiomas, tendo o autoconhecimento como eixo central e apresentando uma perspectiva plurilíngue, cosmopolita e anti-hegemônica.",
+    "adicionado": "2026-12-05"
+  },
+  {
+    "id": "sabotando-a-gravidade",
+    "nome": "Sabotando a Gravidade",
+    "autora": "Nico C.",
+    "url": "https://sabotandoagravidade.blogspot.com/",
+    "rss": "https://rss.app/feeds/ti89wisshL380cTA.xml",
+    "categoria": "Outros",
+    "descricao": "Literatura, cinema, artes plásticas. Reflexões pessoais e experimentos de linguagem.",
+    "adicionado": "2026-12-05"
+  },
+  {
+    "id": "mulheres-inquietas",
+    "nome": "mulheres inquietas",
+    "autora": "mcg",
+    "url": "https://mulheresinquietas.bearblog.dev/",
+    "rss": "https://mulheresinquietas.bearblog.dev/feed/",
+    "categoria": "Outros",
+    "descricao": "Reflexões do dia a dia, arte, pesquisa org e sociedade",
+    "adicionado": "2026-12-05"
   }
 ]
